@@ -1,6 +1,10 @@
 ---
+format: live-html
+engine: knitr
 webr:
-  packages: ['dplyr', 'meta']
+  packages: 
+    - dplyr
+    - meta
   repos:
     - https://astamm.r-universe.dev
     - https://cloud.r-project.org
@@ -46,14 +50,6 @@ Note that we will not cover meta-analysis of all of these data types. If interes
 
 To illustrate how to conduct a meta-analysis using **continuous data**, we will examine part of the dataset from a systematic review of music interventions to improve various health outcomes in people with cancer [@bradtMusicInterventionsImproving2021]. Specifically, we will examine 17 studies from that review that evaluated music interventions plus standard care compared to standard care alone in adults to improve anxiety. Anxiety was measured in all studies using the Spielberger State Anxiety Index (STAI) scale, with lower scores representing lower anxiety.
 
-```{webr-r}
-#| context: setup
-# Load and import dataset
-url <- "https://iany33.github.io/data-repository/Bradt_2021.csv"
-download.file(url, "Bradt_2021.csv")
-Bradt_2021 <- read.csv("Bradt_2021.csv")
-```
-
 ```{r}
 #| warning: false
 library(DT)
@@ -71,7 +67,17 @@ Bradt_2021 |> datatable(
 
 We can see that each study reported the mean anxiety score, SD, and sample size in each comparison group. Because all studies measured the outcome on the same scale, we can calculate a raw mean difference (MD). For continuous data, we will use the `metacont` function.
 
-```{webr-r}
+```{webr}
+#| autorun: true
+#| runbutton: false
+# Load and import dataset
+url <- "https://iany33.github.io/data-repository/Bradt_2021.csv"
+download.file(url, "Bradt_2021.csv")
+Bradt_2021 <- read.csv("Bradt_2021.csv")
+```
+
+```{webr}
+#| exercise: ex_7.1
 library(meta)
 
 Bradt_meta <- Bradt_2021 |> 
@@ -97,7 +103,8 @@ Based on this analysis, we can see that the anxiety scores were lower among part
 
 If we wanted to change any settings, we can use the `update` function to update our analysis. For example, we could run an updated analysis to compare how the results might change with a different method of calculating $\tau^2$.
 
-```{webr-r}
+```{webr}
+#| exercise: ex_7.1
 Bradt_meta_update <- update(Bradt_meta,
                            method.tau = "PM") # Update to Paule-Mandel method
 
@@ -116,14 +123,6 @@ We obtain slightly different results when using the alternative method of calcul
 
 To illustrate how to conduct a meta-analysis using **dichotomous data**, we will examine a dataset of 136 studies used in a meta-analysis of the effectiveness of nicotine replacement therapy vs. control for smoking cessation [@hartmann-boyceNicotineReplacementTherapy2018], as prepared by [White et al. in the metadat repository](https://wviechtb.github.io/metadat/index.html).
 
-```{webr-r}
-#| context: setup
-# Load and import dataset
-url <- "https://iany33.github.io/data-repository/Hartmann_2018.csv"
-download.file(url, "Hartmann_2018.csv")
-Hartmann_2018 <- read.csv("Hartmann_2018.csv")
-```
-
 ```{r}
 #| warning: false
 Hartmann_2018 <- import(here("assets", "Hartmann_2018.xlsx"))
@@ -137,7 +136,17 @@ Hartmann_2018 |> datatable(
 
 As can been seen above, the dataset contains information from each study on the number of participants in each group that continued to abstain from smoking at 6+ months of follow-up. Also included is a column that specifies the type of treatment received. Since the data are dichotomous and all include raw data, we can calculate an measure of effect using the **Mantel-Haenszel method**. We will use the `metabin` function, but first we will subset our data to only conduct the meta-analysis on studies that investigated the nicotine *patch* as an intervention.
 
-```{webr-r}
+```{webr}
+#| autorun: true
+#| runbutton: false
+# Load and import dataset
+url <- "https://iany33.github.io/data-repository/Hartmann_2018.csv"
+download.file(url, "Hartmann_2018.csv")
+Hartmann_2018 <- read.csv("Hartmann_2018.csv")
+```
+
+```{webr}
+#| exercise: ex_7.2
 Hartmann_meta <- Hartmann_2018 |> 
   filter(treatment == "patch") |>   # subset data for meta-analysis 
   metabin(event.e = x.nrt,          # events in intervention group
@@ -174,14 +183,6 @@ Using the GLMM approach has some limitations. It is not possible to obtain indiv
 
 An example is shown below of a meta-analysis of the prevalence of *selected outcomes* from a systematic review of the knowledge, behaviours, and training of restaurant and food service personnel toward food allergies and Celiac disease [@youngSystematicReviewMetaregression2018].
 
-```{webr-r}
-#| context: setup
-# Load and import dataset
-url <- "https://iany33.github.io/data-repository/Young_2018.csv"
-download.file(url, "Young_2018.csv")
-Young_2018 <- read.csv("Young_2018.csv")
-```
-
 ```{r}
 #| warning: false
 
@@ -197,7 +198,18 @@ Young_2018 |> datatable(
 
 We can see that some article and study characteristics are also included in this dataset. For these data, we will subset the **training outcome** only for illustration purposes. This outcome shows the proportion of participants (i.e., restaurant and food service staff) in each study that reported receiving training about food allergies.
 
-```{webr-r}
+```{webr}
+#| autorun: true
+#| runbutton: false
+# Load and import dataset
+url <- "https://iany33.github.io/data-repository/Young_2018.csv"
+download.file(url, "Young_2018.csv")
+Young_2018 <- read.csv("Young_2018.csv")
+```
+
+
+```{webr}
+#| exercise: ex_7.3
 Young_2018_meta <- 
   metaprop(event = n.positive, 
            n = n.total,
@@ -243,7 +255,8 @@ We will explore in the next session @sec-meta2 how to investigate different caus
 
 We will go back to our first meta-analysis example that examined the effect of music interventions plus standard care vs. standard care alone to reduce anxiety levels among people with cancer [@bradtMusicInterventionsImproving2021]. We will update the analysis to include a prediction interval (PI), then interpret the heterogeneity.
 
-```{webr-r}
+```{webr}
+#| exercise: ex_7.1
 Bradt_meta <- update(Bradt_meta, prediction = TRUE)
 Bradt_meta
 ```
@@ -257,7 +270,8 @@ We can see in the results that the $Q$ test for heterogeneity is significant, an
 
 Below we will create a forest plot from the meta-analysis of music interventions on reducing anxiety levels in people with cancer, from the earlier example [@bradtMusicInterventionsImproving2021]. Using the **meta package**, we can generate a forest plot for our saved meta-analysis results using the `forest` function.
 
-```{webr-r}
+```{webr}
+#| exercise: ex_7.1
 Bradt_meta |> 
   forest(digits.mean = 1, # Limiting significant digits
          digits.sd = 1,   # Limiting significant digits
@@ -268,7 +282,8 @@ Bradt_meta |>
 
 We can clean up the display of this plot by removing the data on the left side of the plot, and also adding in a prediction interval at the bottom. Other [customization options](https://cran.r-project.org/web/packages/meta/meta.pdf) can be made as needed.
 
-```{webr-r}
+```{webr}
+#| exercise: ex_7.1
 Bradt_meta |> 
   forest(sortvar = TE,      # sort studies by effect size
          prediction = TRUE,  # add prediction interval
@@ -284,14 +299,6 @@ Bradt_meta |>
 ## Meta-Analysis Exercise
 
 We will load data from the Young et al. [-@youngEffectivenessFoodHandler2019] systematic review and meta-analysis of the effectiveness of food handler training and education interventions. The dataset can be loaded and visualized as per below:
-
-```{webr-r}
-#| context: setup
-# Load and import dataset
-url <- "https://iany33.github.io/data-repository/Young_2019_ma.csv"
-download.file(url, "Young_2019_ma.csv")
-Young_2019 <- read.csv("Young_2019_ma.csv")
-```
 
 ```{r}
 #| warning: false
@@ -309,7 +316,17 @@ Young_2019 |> datatable(
 
 We can see that there are 214 unique outcomes, with multiple outcomes reported in many studies. We will first conduct a meta-analysis of a subset of data that only examines **RCTs and behaviour outcomes**:
 
-```{webr-r}
+```{webr}
+#| autorun: true
+#| runbutton: false
+# Load and import dataset
+url <- "https://iany33.github.io/data-repository/Young_2019_ma.csv"
+download.file(url, "Young_2019_ma.csv")
+Young_2019 <- read.csv("Young_2019_ma.csv")
+```
+
+```{webr}
+#| exercise: ex_7.4
 Young_2019_meta <- Young_2019 |> 
   filter(study_design == "RCT" & outcome == "Behaviour") |>
   metagen(TE = g,
@@ -335,7 +352,8 @@ Examine and interpret the results.
 
 We can now create a customized forest plot to visualize the results and include the prediction interval. How would you interpret the interval?
 
-```{webr-r}
+```{webr}
+#| exercise: ex_7.4
 Young_2019_meta |> 
   forest(sortvar = TE,         # sort studies by effect size
          prediction = TRUE,          # add prediction interval
