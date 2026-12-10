@@ -88,10 +88,10 @@ Create the updated simulated rating data
 
 ```r
 rs_test2 <- tibble(abstract_id = seq(1:30),
-                   reviewer1 = rep(0:1, each = 15),                                          
+                   reviewer1 = rep(0:1, each = 15),                                     
                    reviewer2 = c(rep(0, times = 14), #<1>
-                                 rep(1, times = 15), 
-                                 rep(0, times = 1)))  
+                                 rep(1, times = 15), #<1>
+                                 rep(0, times = 1))) #<1>
 
 print(rs_test2, n = Inf)
 
@@ -218,36 +218,30 @@ Young_2019_chart |> datatable(
   formatStyle(columns = colnames(Young_2019_chart), fontSize = '70%')
 ```
 
-
 Now we can produce some summary statistics and tabulations of the variables and organize them into a table to present in our results.
 
-::::
 ```{r}
 #| warning: false
+#| code-fold: false
 library(dplyr)
 library(gtsummary)
 
 # First convert Year variable to numeric
-Young_2019_chart <- Young_2019_chart |>                     #<1>
-  mutate(Year = as.numeric(Year))                           #<1>
+Young_2019_chart <- Young_2019_chart |>                    
+  mutate(Year = as.numeric(Year))                          
 
 # Display preferences
-theme_gtsummary_language("en", big.mark = "")               #<2>
+theme_gtsummary_language("en", big.mark = "")               
 
 # Create and display summary table
-Young_2019_summary <- Young_2019_chart |>                   #<3>
-  select(-Refid, -"Author (year)") |>                       #<4>
-  tbl_summary(type = Year ~ "continuous",                   #<3>
-              statistic = Year ~ "{median} ({min}-{max})",  #<3>
-              sort = list(all_categorical() ~ "frequency"), #<3>
-              digits = list(all_categorical() ~ c(0, 1)))   #<3>
-Young_2019_summary                                          #<3>
+Young_2019_summary <- Young_2019_chart |>                   
+  select(-Refid, -"Author (year)") |>  # Omit RefID and Author (year) columns
+  tbl_summary(type = Year ~ "continuous",                   
+              statistic = Year ~ "{median} ({min}-{max})", 
+              sort = list(all_categorical() ~ "frequency"), 
+              digits = list(all_categorical() ~ c(0, 1)))   
+Young_2019_summary                                          
 ```
-1. First convert Year variable to numeric.
-2. Update display preferences.
-3. Create and display summary table.
-4. Remove "Refid" and "Author (year)" columns from summary.
-::::
 
 We can further adjust the settings and presentation of the table as needed, see the [Epi R Handbook](https://epirhandbook.com/en/new_pages/tables_descriptive.html) section on the **gtsummary package** for more information. We can also copy and paste our table from the HTML viewer in RStudio into a Word document for easy editing and inclusion in our report.
 :::
