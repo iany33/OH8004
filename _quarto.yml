@@ -5,7 +5,7 @@ project:
 book:
   title: "OH8004 Knowledge Synthesis in Occupational and Public Health"
   author: "Ian Young"
-  date: "Winter 2027 Edition"
+  date: last-modified
   
   chapters:
     - index.qmd
@@ -39,8 +39,4 @@ format:
 
 filters:
   - webr
-  
-webr:
-  resources:
-    - https://iany33.github.io/data-repository/Bradt_2021.csv
   
