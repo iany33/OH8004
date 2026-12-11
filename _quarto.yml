@@ -37,6 +37,4 @@ format:
     theme: flatly
     code-fold: true
 
-filters:
-  - webr
   
