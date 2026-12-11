@@ -11,6 +11,8 @@ webr:
     - https://repo.r-wasm.org
 ---
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 # Meta-Analysis and Qualitative Synthesis {#sec-meta}
 
 This section will cover methods of **combining measures of effect** together to calculate an overall average or pooled meta-analysis estimate. When conducting a random-effects meta-analysis, it is important to quantify and explore the **between-study heterogeneity**, or differences in the effect sizes across studies that are due to study differences compared to sampling error. We display the results of a meta-analysis using a **forest plot** figure to facilitate interpretation and visualization of effects, variation, and study weights. We will also briefly consider methods for synthesis of **qualitative research**.
@@ -69,6 +71,7 @@ We can see that each study reported the mean anxiety score, SD, and sample size 
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Bradt_2021.csv"
@@ -77,7 +80,6 @@ Bradt_2021 <- read.csv("Bradt_2021.csv")
 ```
 
 ```{webr}
-#| exercise: ex_7.1
 library(meta)
 
 Bradt_meta <- Bradt_2021 |> 
@@ -104,7 +106,6 @@ Based on this analysis, we can see that the anxiety scores were lower among part
 If we wanted to change any settings, we can use the `update` function to update our analysis. For example, we could run an updated analysis to compare how the results might change with a different method of calculating $\tau^2$.
 
 ```{webr}
-#| exercise: ex_7.1
 Bradt_meta_update <- update(Bradt_meta,
                            method.tau = "PM") # Update to Paule-Mandel method
 
@@ -138,6 +139,7 @@ As can been seen above, the dataset contains information from each study on the 
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Hartmann_2018.csv"
@@ -146,7 +148,6 @@ Hartmann_2018 <- read.csv("Hartmann_2018.csv")
 ```
 
 ```{webr}
-#| exercise: ex_7.2
 Hartmann_meta <- Hartmann_2018 |> 
   filter(treatment == "patch") |>   # subset data for meta-analysis 
   metabin(event.e = x.nrt,          # events in intervention group
@@ -200,6 +201,7 @@ We can see that some article and study characteristics are also included in this
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Young_2018.csv"
@@ -209,7 +211,6 @@ Young_2018 <- read.csv("Young_2018.csv")
 
 
 ```{webr}
-#| exercise: ex_7.3
 Young_2018_meta <- 
   metaprop(event = n.positive, 
            n = n.total,
@@ -256,7 +257,6 @@ We will explore in the next session @sec-meta2 how to investigate different caus
 We will go back to our first meta-analysis example that examined the effect of music interventions plus standard care vs. standard care alone to reduce anxiety levels among people with cancer [@bradtMusicInterventionsImproving2021]. We will update the analysis to include a prediction interval (PI), then interpret the heterogeneity.
 
 ```{webr}
-#| exercise: ex_7.1
 Bradt_meta <- update(Bradt_meta, prediction = TRUE)
 Bradt_meta
 ```
@@ -271,7 +271,6 @@ We can see in the results that the $Q$ test for heterogeneity is significant, an
 Below we will create a forest plot from the meta-analysis of music interventions on reducing anxiety levels in people with cancer, from the earlier example [@bradtMusicInterventionsImproving2021]. Using the **meta package**, we can generate a forest plot for our saved meta-analysis results using the `forest` function.
 
 ```{webr}
-#| exercise: ex_7.1
 Bradt_meta |> 
   forest(digits.mean = 1, # Limiting significant digits
          digits.sd = 1,   # Limiting significant digits
@@ -283,7 +282,6 @@ Bradt_meta |>
 We can clean up the display of this plot by removing the data on the left side of the plot, and also adding in a prediction interval at the bottom. Other [customization options](https://cran.r-project.org/web/packages/meta/meta.pdf) can be made as needed.
 
 ```{webr}
-#| exercise: ex_7.1
 Bradt_meta |> 
   forest(sortvar = TE,      # sort studies by effect size
          prediction = TRUE,  # add prediction interval
@@ -318,6 +316,7 @@ We can see that there are 214 unique outcomes, with multiple outcomes reported i
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Young_2019_ma.csv"
@@ -326,7 +325,6 @@ Young_2019 <- read.csv("Young_2019_ma.csv")
 ```
 
 ```{webr}
-#| exercise: ex_7.4
 Young_2019_meta <- Young_2019 |> 
   filter(study_design == "RCT" & outcome == "Behaviour") |>
   metagen(TE = g,
@@ -353,7 +351,6 @@ Examine and interpret the results.
 We can now create a customized forest plot to visualize the results and include the prediction interval. How would you interpret the interval?
 
 ```{webr}
-#| exercise: ex_7.4
 Young_2019_meta |> 
   forest(sortvar = TE,         # sort studies by effect size
          prediction = TRUE,          # add prediction interval

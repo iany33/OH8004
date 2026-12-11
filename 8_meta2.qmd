@@ -11,6 +11,8 @@ webr:
     - https://repo.r-wasm.org
 ---
 
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
 # Subgroup Analysis, Meta-Regression, and Complex Data {#sec-meta2}
 
 When conducting meta-analysis, frequently we will encounter heterogeneity in the pooled measures of effect, and it is valuable to explore *possible factors that could explain this identified heterogeneity*. This can be accomplished through **subgroup analysis and meta-regression**. Additionally, we should explore possible indicators of **publication bias** or other **small-study biases and effects** in our meta-analysis datasets. Finally, often we will encounter complex data structures and issues when conducting meta-analysis, and we will explore different approaches that can be used to account for or address these complexities in our analysis.
@@ -51,6 +53,7 @@ We can see that there is a variable called *treatment* reflecting the type of ni
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Hartmann_2018.csv"
@@ -147,6 +150,7 @@ We will examine whether **study publication year** as a continuous variable migh
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Bradt_2021.csv"
@@ -206,7 +210,9 @@ Young_2019 |> datatable(
 
 
 ```{webr}
-#| context: setup
+#| autorun: true
+#| echo: false
+#| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Young_2019_ma.csv"
 download.file(url, "Young_2019_ma.csv")
@@ -513,6 +519,7 @@ data |> datatable(
 
 ```{webr}
 #| autorun: true
+#| echo: false
 #| runbutton: false
 # Load and import dataset
 url <- "https://iany33.github.io/data-repository/Soga_2017.csv"
